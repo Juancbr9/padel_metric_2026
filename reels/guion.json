@@ -1,0 +1,17 @@
+{
+  "voz": "/root/voces/es_ES-davefx-medium.onnx",
+  "velocidad": 0.88,
+  "pausa": 0.3,
+  "cambios": [
+    ["Pádel Métric", "Padel Metric"]
+  ],
+  "escenas": [
+    {"id": "gancho", "dice": "¿Sabes de verdad por qué pierdes cuando juegas al pádel?", "min": 3.6},
+    {"id": "anota", "dice": "Esto es Pádel Métric: apuntas cada punto desde el móvil, mientras juegas."},
+    {"id": "golpes", "dice": "Un gesto hacia arriba es un golpe ganador, y hacia abajo, un error."},
+    {"id": "probabilidad", "dice": "Y en directo ves quién tiene más opciones de ganar."},
+    {"id": "analisis", "dice": "Al acabar, tienes el mapa de calor de tus golpes y una crónica del partido escrita con inteligencia artificial."},
+    {"id": "ranking", "dice": "Ranking con tus amigos, tu carta de jugador, y americanos y torneos con la clasificación en directo."},
+    {"id": "cierre", "dice": "Pádel Métric. Gratis, sin crear cuenta. Tienes el enlace en la descripción.", "min": 6.0}
+  ]
+}

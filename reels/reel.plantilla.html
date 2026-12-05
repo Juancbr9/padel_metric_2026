@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Padel Metric</title>
+<!-- Generado: python3 reels/montar.py (inserta el logo en __LOGO__) -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&display=block" rel="stylesheet">
+<style>
+  :root { --bg: #030508; --carbon: #0D1117; --borde: rgba(255,255,255,0.10); --texto: #F5F7FA; --gris: #8B95A5;
+          --volt: #D4FF2A; --on-volt: #06090F; --cyan: #00F0FF; --coral: #FF2E54; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: 'Barlow', sans-serif; color: var(--texto); font-variant-numeric: tabular-nums; }
+  #escenas, .escena { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+
+  /* Cabecera fija con la marca */
+  .marca { position: absolute; top: 92px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 50; }
+  .marca svg { width: 64px; height: 72px; color: var(--volt); }
+  .marca span { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 58px; letter-spacing: .5px; }
+
+  /* Móvil con la grabación de la app */
+  .movil { position: absolute; left: 97px; top: 210px; width: 886px; height: 1386px; border-radius: 44px; overflow: hidden;
+    border: 2px solid var(--borde); background: var(--carbon); }
+  .movil img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rotulo { position: absolute; left: 97px; top: 1622px; width: 886px; text-align: center; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 40px; letter-spacing: 1px; text-transform: uppercase; color: var(--gris); display: none; }
+
+  /* Subtítulos */
+  #sub { position: absolute; left: 50%; bottom: 110px; width: 1000px; text-align: center; z-index: 100;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 82px; line-height: 1.05; text-transform: uppercase; }
+  #sub .w { display: inline-block; color: var(--texto); transform-origin: 50% 70%; }
+  #sub .w.actual { color: var(--volt); }
+
+  /* Gancho */
+  .esc-gancho .fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(.28); transform: scale(1.1); }
+  .esc-gancho .grande { position: absolute; top: 540px; left: 60px; right: 60px; text-align: center; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 210px; line-height: .9; text-transform: uppercase; }
+  .esc-gancho .grande em { font-style: normal; color: var(--volt); }
+  .esc-gancho .marcador { position: absolute; top: 1100px; left: 50%; margin-left: -330px; width: 660px; background: var(--carbon);
+    border: 2px solid var(--borde); border-radius: 28px; padding: 26px 34px; font-family: 'Barlow Condensed', sans-serif; }
+  .fila { display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 50px; font-style: italic; text-transform: uppercase; }
+  .fila + .fila { margin-top: 12px; }
+  .fila i { width: 20px; height: 20px; display: inline-block; }
+  .fila b { margin-left: auto; font-size: 60px; min-width: 70px; text-align: center; }
+  .fila .set { font-style: normal; font-weight: 700; color: var(--gris); font-size: 44px; min-width: 50px; text-align: center; }
+
+  /* Cierre */
+  .esc-cierre .logo-grande { position: absolute; left: 50%; top: 420px; width: 300px; height: 335px; margin-left: -150px; color: var(--volt); }
+  .esc-cierre .nombre { position: absolute; top: 800px; width: 100%; text-align: center; font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic; font-weight: 900; font-size: 150px; line-height: 1; }
+  .esc-cierre .lema { position: absolute; top: 980px; width: 100%; text-align: center; font-size: 46px; font-weight: 600; color: var(--gris); }
+  .esc-cierre .enlace { position: absolute; top: 1120px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--volt); color: var(--on-volt);
+    font-weight: 800; font-size: 46px; padding: 26px 44px; border-radius: 20px; }
+  .esc-cierre .extras { position: absolute; top: 1290px; width: 100%; text-align: center; font-size: 38px; font-weight: 500; color: var(--gris); }
+</style>
+</head>
+<body>
+<div id="escenas"></div>
+<div class="marca" id="marca">__LOGO__<span>PADEL METRIC</span></div>
+<div id="sub"></div>
+
+<template id="tpl-gancho">
+  <img class="fondo" src="clips/h/0045.jpg">
+  <div class="grande">¿Por qué<br><em>pierdes?</em></div>
+  <div class="marcador">
+    <div class="fila"><i style="background:var(--cyan)"></i>Tú<span class="set">4</span><b class="m1">2</b></div>
+    <div class="fila"><i style="background:var(--coral)"></i>Rivales<span class="set">6</span><b class="m2">6</b></div>
+  </div>
+</template>
+<template id="tpl-anota"><div class="movil"><img></div></template>
+<template id="tpl-golpes"><div class="movil"><img></div></template>
+<template id="tpl-probabilidad"><div class="movil"><img></div></template>
+<template id="tpl-analisis"><div class="movil"><img></div></template>
+<template id="tpl-ranking"><div class="movil"><img></div></template>
+<template id="tpl-cierre">
+  <div class="logo-grande">__LOGO__</div>
+  <div class="nombre">PADEL METRIC</div>
+  <div class="lema">Marcador y estadísticas de pádel</div>
+  <div class="enlace">juancbr9.github.io/padel_metric_2026</div>
+  <div class="extras">Gratis · Sin crear cuenta · Android e iPhone</div>
+</template>
+
+<script src="kit/motor.js"></script>
+<script>
+const { tw, ease } = Motor;
+const $ = (el, s) => el.querySelector(s);
+const cuando = (esc, pal) => {
+  const p = esc.palabras.find((x) => x[0].toLowerCase().replace(/[^\wáéíóúñ]/g, '').startsWith(pal.toLowerCase()));
+  return p ? p[1] - esc.inicio : 0;
+};
+const N = { a: 102, b: 69, c: 165, d: 84, e: 117, f: 114, g: 69 };
+
+// Reproduce uno o dos clips dentro del móvil; `corte` = segundo de la escena en que se pasa al segundo clip
+async function movil(el, ts, esc, clips, corte) {
+  const d = esc.fin - esc.inicio;
+  const mv = $(el, '.movil');
+  mv.style.opacity = tw(ts, 0, 0.25, 0, 1);
+  mv.style.transform = `translateY(${tw(ts, 0, 0.4, 70, 0)}px) scale(${tw(ts, 0, 0.4, 0.96, 1)})`;
+  let [c, t0, largo] = [clips[0], 0, corte ?? d];
+  if (clips[1] && ts >= corte) [c, t0, largo] = [clips[1], corte, d - corte];
+  const dur = N[c] / 30;
+  const vel = Math.min(1, Math.max(0.55, dur / largo)); // ralentiza si hace falta, sin pasar de 0,55
+  await Motor.clip($(el, 'img'), 'clips/' + c, N[c], ts - t0, vel);
+}
+
+const ESCENAS = {
+  gancho(el, p, ts) {
+    const g = $(el, '.grande');
+    g.style.opacity = tw(ts, 0.05, 0.3, 0, 1);
+    g.style.transform = `scale(${tw(ts, 0.05, 0.5, 1.25, 1, ease.out)})`;
+    const m = $(el, '.marcador');
+    m.style.opacity = tw(ts, 0.7, 0.95, 0, 1);
+    m.style.transform = `translateY(${tw(ts, 0.7, 1.1, 60, 0)}px)`;
+    // El marcador del rival sube: 2-6
+    $(el, '.m1').textContent = '2';
+    $(el, '.m2').textContent = ts < 1.6 ? '4' : ts < 2.2 ? '5' : '6';
+  },
+  anota: (el, p, ts, esc) => movil(el, ts, esc, ['a']),
+  golpes: (el, p, ts, esc) => movil(el, ts, esc, ['b']),
+  probabilidad: (el, p, ts, esc) => movil(el, ts, esc, ['c']),
+  analisis: (el, p, ts, esc) => movil(el, ts, esc, ['d', 'e'], cuando(esc, 'crónica') - 0.15),
+  ranking: (el, p, ts, esc) => movil(el, ts, esc, ['f', 'g'], cuando(esc, 'americanos') - 0.15),
+  cierre(el, p, ts) {
+    const l = $(el, '.logo-grande');
+    l.style.opacity = tw(ts, 0, 0.3, 0, 1);
+    l.style.transform = `translateY(${tw(ts, 0, 0.6, -120, 0, ease.back)}px)`;
+    $(el, '.nombre').style.opacity = tw(ts, 0.3, 0.6, 0, 1);
+    $(el, '.lema').style.opacity = tw(ts, 0.6, 0.9, 0, 1);
+    const e = $(el, '.enlace');
+    e.style.opacity = tw(ts, 2.9, 3.2, 0, 1);
+    e.style.transform = `translateX(-50%) scale(${tw(ts, 2.9, 3.3, 0.8, 1, ease.back)})`;
+    $(el, '.extras').style.opacity = tw(ts, 1.3, 1.6, 0, 1);
+  },
+};
+
+// La marca de arriba se oculta en el cierre (ya está en grande)
+window.extra = (t) => {
+  const c = Motor.escenas.find((e) => e.id === 'cierre');
+  document.getElementById('marca').style.opacity = t < c.inicio ? 1 : Math.max(0, 1 - (t - c.inicio) / 0.3);
+};
+
+Motor.iniciar({ escenas: ESCENAS, subtitulos: { max: 3 } });
+</script>
+</body>
+</html>
