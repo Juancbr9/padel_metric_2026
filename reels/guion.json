@@ -1,17 +1,75 @@
 {
-  "voz": "/root/voces/es_ES-davefx-medium.onnx",
-  "velocidad": 0.88,
-  "pausa": 0.3,
+  "motor": "chatterbox",
+  "ref": "kit/voz_ref.wav",
+  "exageracion": 0.6,
+  "cfg": 0.45,
+  "tomas": 2,
+  "tempo": 1.05,
+  "pausa": 0.25,
   "cambios": [
-    ["Pádel Métric", "Padel Metric"]
+    [
+      "Pádel Métric",
+      "Padel Metric"
+    ]
   ],
   "escenas": [
-    {"id": "gancho", "dice": "¿Sabes de verdad por qué pierdes cuando juegas al pádel?", "min": 3.6},
-    {"id": "anota", "dice": "Esto es Pádel Métric: apuntas cada punto desde el móvil, mientras juegas."},
-    {"id": "golpes", "dice": "Un gesto hacia arriba es un golpe ganador, y hacia abajo, un error."},
-    {"id": "probabilidad", "dice": "Y en directo ves quién tiene más opciones de ganar."},
-    {"id": "analisis", "dice": "Al acabar, tienes el mapa de calor de tus golpes y una crónica del partido escrita con inteligencia artificial."},
-    {"id": "ranking", "dice": "Ranking con tus amigos, tu carta de jugador, y americanos y torneos con la clasificación en directo."},
-    {"id": "cierre", "dice": "Pádel Métric. Gratis, sin crear cuenta. Tienes el enlace en la descripción.", "min": 6.0}
+    {
+      "id": "partido",
+      "dice": "Esto es un partido de pádel.",
+      "min": 2.4
+    },
+    {
+      "id": "marcador",
+      "dice": "Si apuntas cada punto, tienes un marcador.",
+      "min": 3.2
+    },
+    {
+      "id": "pero",
+      "dice": "Pero el marcador no te dice por qué pierdes."
+    },
+    {
+      "id": "golpes",
+      "dice": "Entonces le añades cada golpe: ganador o error, con un solo gesto.",
+      "min": 4.2
+    },
+    {
+      "id": "mapa",
+      "dice": "Si juntas todos tus golpes, tienes un mapa de calor.",
+      "min": 3.6
+    },
+    {
+      "id": "probabilidad",
+      "dice": "Y si lo calculas punto a punto, tienes tu probabilidad de ganar, en directo.",
+      "min": 4.4
+    },
+    {
+      "id": "ranking",
+      "dice": "Le sumas los partidos con tus amigos, y tienes un ranking.",
+      "min": 3.6
+    },
+    {
+      "id": "nombre",
+      "dice": "Y a todo esto junto se le llama Pádel Métric.",
+      "min": 3.4
+    },
+    {
+      "id": "cierre",
+      "dice": "Gratis y sin crear cuenta. Tienes el enlace en la descripción.",
+      "min": 5.0
+    }
+  ],
+  "oido_como": [
+    [
+      "paddle",
+      "pádel"
+    ],
+    [
+      "metric",
+      "métric"
+    ],
+    [
+      "paddlemetric",
+      "pádel"
+    ]
   ]
 }

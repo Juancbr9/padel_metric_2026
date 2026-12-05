@@ -6,140 +6,309 @@
 <!-- Generado: python3 reels/montar.py (inserta el logo en __LOGO__) -->
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&display=block" rel="stylesheet">
 <style>
-  :root { --bg: #030508; --carbon: #0D1117; --borde: rgba(255,255,255,0.10); --texto: #F5F7FA; --gris: #8B95A5;
-          --volt: #D4FF2A; --on-volt: #06090F; --cyan: #00F0FF; --coral: #FF2E54; }
+  :root { --bg: #030508; --carbon: #0D1117; --surf: #151B24; --borde: rgba(255,255,255,0.10); --texto: #F5F7FA; --gris: #8B95A5;
+          --volt: #D4FF2A; --on-volt: #06090F; --cyan: #00F0FF; --coral: #FF2E54; --verde: #30D158; --rojo: #FF453A; --pista: #1D4E89; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
   body { font-family: 'Barlow', sans-serif; color: var(--texto); font-variant-numeric: tabular-nums; }
   #escenas, .escena { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+  #progreso { position: absolute; top: 0; left: 0; width: 100%; height: 10px; background: var(--volt); transform-origin: 0 50%; z-index: 95; }
 
-  /* Cabecera fija con la marca */
-  .marca { position: absolute; top: 92px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 50; }
-  .marca svg { width: 64px; height: 72px; color: var(--volt); }
-  .marca span { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 58px; letter-spacing: .5px; }
+  .marca { position: absolute; top: 70px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 16px; z-index: 50; }
+  .marca svg { width: 52px; height: 58px; color: var(--volt); }
+  .marca span { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 48px; }
 
-  /* Móvil con la grabación de la app */
-  .movil { position: absolute; left: 97px; top: 210px; width: 886px; height: 1386px; border-radius: 44px; overflow: hidden;
-    border: 2px solid var(--borde); background: var(--carbon); }
+  /* Móvil con la grabación de la app (886 x 1386) */
+  .movil { position: absolute; left: 97px; top: 190px; width: 886px; height: 1386px; border-radius: 44px; overflow: hidden;
+    border: 3px solid rgba(255,255,255,.14); background: var(--carbon); transform-origin: 50% 0; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
   .movil img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .rotulo { position: absolute; left: 97px; top: 1622px; width: 886px; text-align: center; font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800; font-size: 40px; letter-spacing: 1px; text-transform: uppercase; color: var(--gris); display: none; }
 
   /* Subtítulos */
-  #sub { position: absolute; left: 50%; bottom: 110px; width: 1000px; text-align: center; z-index: 100;
-    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 82px; line-height: 1.05; text-transform: uppercase; }
+  #sub { position: absolute; left: 50%; bottom: 120px; width: 1000px; text-align: center; z-index: 100;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 96px; line-height: 1; text-transform: uppercase;
+    text-shadow: 0 6px 24px rgba(0,0,0,.85); }
   #sub .w { display: inline-block; color: var(--texto); transform-origin: 50% 70%; }
   #sub .w.actual { color: var(--volt); }
 
-  /* Gancho */
-  .esc-gancho .fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(.28); transform: scale(1.1); }
-  .esc-gancho .grande { position: absolute; top: 540px; left: 60px; right: 60px; text-align: center; font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900; font-size: 210px; line-height: .9; text-transform: uppercase; }
-  .esc-gancho .grande em { font-style: normal; color: var(--volt); }
-  .esc-gancho .marcador { position: absolute; top: 1100px; left: 50%; margin-left: -330px; width: 660px; background: var(--carbon);
-    border: 2px solid var(--borde); border-radius: 28px; padding: 26px 34px; font-family: 'Barlow Condensed', sans-serif; }
-  .fila { display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 50px; font-style: italic; text-transform: uppercase; }
-  .fila + .fila { margin-top: 12px; }
-  .fila i { width: 20px; height: 20px; display: inline-block; }
-  .fila b { margin-left: auto; font-size: 60px; min-width: 70px; text-align: center; }
-  .fila .set { font-style: normal; font-weight: 700; color: var(--gris); font-size: 44px; min-width: 50px; text-align: center; }
+  .titular { position: absolute; left: 40px; right: 40px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+    text-transform: uppercase; line-height: .9; }
 
+  /* Pista vista desde arriba */
+  .pista { position: absolute; left: 50%; top: 300px; width: 640px; height: 1180px; margin-left: -320px; }
+  .pista .suelo { fill: var(--pista); }
+  .pista .lin { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: square; }
+  .pista .red { stroke: #fff; stroke-width: 14; }
+  .pista .cristal { fill: none; stroke: rgba(160,210,255,.55); stroke-width: 10; }
+  .bola { position: absolute; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 40px rgba(212,255,42,.6); }
+  .sombra-bola { position: absolute; width: 56px; height: 20px; margin: -10px -28px; border-radius: 50%; background: rgba(0,0,0,.45); }
+
+  /* Fichas de la "ecuación" */
+  .fila-ecu { position: absolute; left: 0; right: 0; top: 190px; display: flex; justify-content: center; align-items: center; gap: 26px; }
+  .ficha { background: var(--carbon); border: 2px solid var(--borde); border-radius: 30px; padding: 30px 40px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 54px; text-transform: uppercase; }
+  .ficha svg { width: 150px; height: 150px; }
+  .op { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 110px; color: var(--volt); line-height: 1; }
+  .igual { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 120px; color: var(--volt); }
+
+  /* Pero */
+  .esc-pero .movil img { filter: grayscale(1) brightness(.35); }
+  .esc-pero .titular { top: 560px; font-size: 210px; }
+  .esc-pero .titular em { font-style: normal; color: var(--rojo); }
+
+  /* Gestos */
+  .gesto { position: absolute; left: 50%; width: 760px; margin-left: -380px; display: flex; align-items: center; justify-content: center; gap: 26px; padding: 30px 0;
+    border-radius: 34px; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 100px; text-transform: uppercase; color: #fff; box-shadow: 0 25px 60px rgba(0,0,0,.6); }
+  .gesto svg { width: 100px; height: 100px; fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .gesto.gana { top: 420px; background: var(--verde); }
+  .gesto.falla { top: 1060px; background: var(--rojo); }
+
+  /* Probabilidad */
+  .prob { position: absolute; right: 70px; top: 150px; background: var(--carbon); border: 3px solid var(--cyan); border-radius: 30px; padding: 18px 34px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 140px; line-height: 1; color: var(--cyan); box-shadow: 0 20px 60px rgba(0,0,0,.7); z-index: 5; }
+  .prob small { display: block; font-size: 34px; color: var(--texto); font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+
+  /* Nombre */
+  .esc-nombre .logo-grande { position: absolute; left: 50%; top: 520px; width: 380px; height: 425px; margin-left: -190px; color: var(--volt); }
+  .esc-nombre .titular { top: 1010px; font-size: 180px; font-style: italic; }
+  .halo { position: absolute; left: 50%; top: 730px; width: 1400px; height: 1400px; margin: -700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,255,42,.22) 0%, rgba(212,255,42,0) 60%); }
+
+  .logo-grande svg { width: 100%; height: 100%; display: block; }
   /* Cierre */
-  .esc-cierre .logo-grande { position: absolute; left: 50%; top: 420px; width: 300px; height: 335px; margin-left: -150px; color: var(--volt); }
-  .esc-cierre .nombre { position: absolute; top: 800px; width: 100%; text-align: center; font-family: 'Barlow Condensed', sans-serif;
-    font-style: italic; font-weight: 900; font-size: 150px; line-height: 1; }
-  .esc-cierre .lema { position: absolute; top: 980px; width: 100%; text-align: center; font-size: 46px; font-weight: 600; color: var(--gris); }
-  .esc-cierre .enlace { position: absolute; top: 1120px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--volt); color: var(--on-volt);
-    font-weight: 800; font-size: 46px; padding: 26px 44px; border-radius: 20px; }
-  .esc-cierre .extras { position: absolute; top: 1290px; width: 100%; text-align: center; font-size: 38px; font-weight: 500; color: var(--gris); }
+  .esc-cierre .logo-grande { position: absolute; left: 50%; top: 330px; width: 240px; height: 268px; margin-left: -120px; color: var(--volt); }
+  .esc-cierre .titular { top: 640px; font-size: 130px; font-style: italic; }
+  .pastillas { position: absolute; top: 820px; left: 0; right: 0; display: flex; justify-content: center; gap: 22px; }
+  .pastilla { background: var(--surf); border: 2px solid var(--borde); border-radius: 60px; padding: 18px 34px; font-size: 44px; font-weight: 700; }
+  .enlace { position: absolute; top: 1010px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--volt); color: var(--on-volt);
+    font-weight: 800; font-size: 50px; padding: 30px 48px; border-radius: 22px; }
+  .flecha { position: absolute; top: 1150px; left: 50%; margin-left: -45px; width: 90px; height: 90px; fill: none; stroke: var(--volt); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
 <div id="escenas"></div>
 <div class="marca" id="marca">__LOGO__<span>PADEL METRIC</span></div>
+<div id="progreso"></div>
 <div id="sub"></div>
 
-<template id="tpl-gancho">
-  <img class="fondo" src="clips/h/0045.jpg">
-  <div class="grande">¿Por qué<br><em>pierdes?</em></div>
-  <div class="marcador">
-    <div class="fila"><i style="background:var(--cyan)"></i>Tú<span class="set">4</span><b class="m1">2</b></div>
-    <div class="fila"><i style="background:var(--coral)"></i>Rivales<span class="set">6</span><b class="m2">6</b></div>
-  </div>
+<!-- Icono de pelota para las fichas -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-bola" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#D4FF2A"/><path d="M10 22c10 4 14 14 10 30 M54 42c-10-4-14-14-10-30" fill="none" stroke="#06090F" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-pala" viewBox="0 0 64 64"><ellipse cx="34" cy="24" rx="17" ry="20" fill="none" stroke="#F5F7FA" stroke-width="4"/><path d="M26 41l-8 17" stroke="#F5F7FA" stroke-width="7" stroke-linecap="round"/><g fill="#F5F7FA"><circle cx="30" cy="18" r="2.4"/><circle cx="38" cy="18" r="2.4"/><circle cx="34" cy="25" r="2.4"/><circle cx="28" cy="30" r="2.4"/><circle cx="40" cy="30" r="2.4"/></g></symbol>
+  <symbol id="i-amigos" viewBox="0 0 64 64"><g fill="none" stroke="#F5F7FA" stroke-width="4" stroke-linecap="round"><circle cx="22" cy="22" r="9"/><circle cx="44" cy="24" r="7"/><path d="M6 54c0-10 7-16 16-16s16 6 16 16 M40 38c9 0 16 5 16 14"/></g></symbol>
+  <symbol id="i-partido" viewBox="0 0 64 64"><g fill="none" stroke="#F5F7FA" stroke-width="4"><rect x="12" y="6" width="40" height="52" rx="3"/><path d="M12 32h40 M32 18v28 M12 18h40 M12 46h40"/></g></symbol>
+</defs></svg>
+
+<template id="tpl-partido">
+  <svg class="pista" viewBox="0 0 640 1180">
+    <rect class="suelo" x="20" y="20" width="600" height="1140" rx="6"/>
+    <path class="cristal trazo" d="M20 260 V20 H620 V260 M20 920 V1160 H620 V920"/>
+    <path class="lin trazo" d="M20 20 H620 V1160 H20 Z"/>
+    <path class="lin trazo" d="M20 380 H620 M20 800 H620 M320 380 V800"/>
+    <path class="red trazo" d="M0 590 H640"/>
+  </svg>
+  <div class="sombra-bola"></div><div class="bola"></div>
 </template>
-<template id="tpl-anota"><div class="movil"><img></div></template>
-<template id="tpl-golpes"><div class="movil"><img></div></template>
-<template id="tpl-probabilidad"><div class="movil"><img></div></template>
-<template id="tpl-analisis"><div class="movil"><img></div></template>
-<template id="tpl-ranking"><div class="movil"><img></div></template>
+
+<template id="tpl-marcador">
+  <div class="fila-ecu">
+    <div class="ficha f1"><svg><use href="#i-bola"/></svg>Punto</div>
+    <div class="op o1">+</div>
+    <div class="ficha f2"><svg><use href="#i-bola"/></svg>Punto</div>
+    <div class="op o2">+</div>
+    <div class="ficha f3"><svg><use href="#i-bola"/></svg>Punto</div>
+  </div>
+  <div class="igual" style="top:470px">=</div>
+  <div class="movil"><img></div>
+</template>
+
+<template id="tpl-pero">
+  <div class="movil"><img src="clips/a/0102.jpg"></div>
+  <div class="titular">¿Por qué<br><em>pierdes?</em></div>
+</template>
+
+<template id="tpl-golpes">
+  <div class="movil"><img></div>
+  <div class="gesto gana"><svg viewBox="0 0 48 48"><path d="M24 40V8 M10 22L24 8l14 14"/></svg>Ganador</div>
+  <div class="gesto falla"><svg viewBox="0 0 48 48"><path d="M24 8v32 M10 26l14 14 14-14"/></svg>Error</div>
+</template>
+
+<template id="tpl-mapa">
+  <div class="fila-ecu">
+    <div class="ficha f1"><svg><use href="#i-pala"/></svg>Volea</div>
+    <div class="op o1">+</div>
+    <div class="ficha f2"><svg><use href="#i-pala"/></svg>Bandeja</div>
+    <div class="op o2">+</div>
+    <div class="ficha f3"><svg><use href="#i-pala"/></svg>Remate</div>
+  </div>
+  <div class="igual" style="top:470px">=</div>
+  <div class="movil"><img></div>
+</template>
+
+<template id="tpl-probabilidad">
+  <div class="movil"><img></div>
+  <div class="prob"><span class="num">50</span>%<small>Opciones de ganar</small></div>
+</template>
+
+<template id="tpl-ranking">
+  <div class="fila-ecu">
+    <div class="ficha f1"><svg><use href="#i-partido"/></svg>Partidos</div>
+    <div class="op o1">+</div>
+    <div class="ficha f2"><svg><use href="#i-amigos"/></svg>Amigos</div>
+  </div>
+  <div class="igual" style="top:470px">=</div>
+  <div class="movil"><img></div>
+</template>
+
+<template id="tpl-nombre">
+  <div class="halo"></div>
+  <div class="logo-grande">__LOGO__</div>
+  <div class="titular">Padel Metric</div>
+</template>
+
 <template id="tpl-cierre">
   <div class="logo-grande">__LOGO__</div>
-  <div class="nombre">PADEL METRIC</div>
-  <div class="lema">Marcador y estadísticas de pádel</div>
+  <div class="titular">Padel Metric</div>
+  <div class="pastillas"><div class="pastilla p1">Gratis</div><div class="pastilla p2">Sin crear cuenta</div></div>
   <div class="enlace">juancbr9.github.io/padel_metric_2026</div>
-  <div class="extras">Gratis · Sin crear cuenta · Android e iPhone</div>
+  <svg class="flecha" viewBox="0 0 48 48"><path d="M24 8v30 M12 28l12 12 12-12"/></svg>
 </template>
 
 <script src="kit/motor.js"></script>
 <script>
-const { tw, ease } = Motor;
+const { tw, ease, clamp, aparece } = Motor;
 const $ = (el, s) => el.querySelector(s);
-const cuando = (esc, pal) => {
-  const p = esc.palabras.find((x) => x[0].toLowerCase().replace(/[^\wáéíóúñ]/g, '').startsWith(pal.toLowerCase()));
-  return p ? p[1] - esc.inicio : 0;
-};
+const $$ = (el, s) => [...el.querySelectorAll(s)];
+const R = (id, pal, n = 0) => Motor.rel(id, pal, n);
+const A = (id, pal, n = 0) => Motor.palabra(id, pal, n);
 const N = { a: 102, b: 69, c: 165, d: 84, e: 117, f: 114, g: 69 };
 
-// Reproduce uno o dos clips dentro del móvil; `corte` = segundo de la escena en que se pasa al segundo clip
-async function movil(el, ts, esc, clips, corte) {
-  const d = esc.fin - esc.inicio;
+// Móvil con un clip; `escala` y `top` lo colocan, `t0` = segundo de la escena en que aparece
+async function movil(el, ts, esc, clip, { t0 = 0, escala = 1, top = 190, vel = 1 } = {}) {
   const mv = $(el, '.movil');
-  mv.style.opacity = tw(ts, 0, 0.25, 0, 1);
-  mv.style.transform = `translateY(${tw(ts, 0, 0.4, 70, 0)}px) scale(${tw(ts, 0, 0.4, 0.96, 1)})`;
-  let [c, t0, largo] = [clips[0], 0, corte ?? d];
-  if (clips[1] && ts >= corte) [c, t0, largo] = [clips[1], corte, d - corte];
-  const dur = N[c] / 30;
-  const vel = Math.min(1, Math.max(0.55, dur / largo)); // ralentiza si hace falta, sin pasar de 0,55
-  await Motor.clip($(el, 'img'), 'clips/' + c, N[c], ts - t0, vel);
+  const k = (ts - t0) / 0.5;
+  mv.style.opacity = clamp(k * 3);
+  mv.style.top = top + 'px';
+  mv.style.transform = `translateY(${(1 - ease.out(k)) * 500}px) scale(${(escala * (0.9 + 0.1 * ease.muelle(k))).toFixed(3)})`;
+  await Motor.clip($(el, 'img'), 'clips/' + clip, N[clip], Math.max(0, ts - t0), vel);
+}
+function ecuacion(el, ts, id, palabras, tMovil) {
+  $$(el, '.ficha').forEach((f, i) => aparece(f, ts, R(id, palabras[i]) - 0.08, { desde: 0.2, y: -40 }));
+  $$(el, '.op').forEach((o, i) => aparece(o, ts, R(id, palabras[i + 1]) - 0.12, { desde: 0 }));
+  aparece($(el, '.igual'), ts, tMovil - 0.15, { desde: 0 });
 }
 
 const ESCENAS = {
-  gancho(el, p, ts) {
-    const g = $(el, '.grande');
-    g.style.opacity = tw(ts, 0.05, 0.3, 0, 1);
-    g.style.transform = `scale(${tw(ts, 0.05, 0.5, 1.25, 1, ease.out)})`;
-    const m = $(el, '.marcador');
-    m.style.opacity = tw(ts, 0.7, 0.95, 0, 1);
-    m.style.transform = `translateY(${tw(ts, 0.7, 1.1, 60, 0)}px)`;
-    // El marcador del rival sube: 2-6
-    $(el, '.m1').textContent = '2';
-    $(el, '.m2').textContent = ts < 1.6 ? '4' : ts < 2.2 ? '5' : '6';
+  partido(el, p, ts) {
+    // La pista se dibuja trazo a trazo
+    $$(el, '.trazo').forEach((tr, i) => {
+      const L = tr.getTotalLength();
+      tr.style.strokeDasharray = L;
+      tr.style.strokeDashoffset = L * (1 - ease.inOut((ts - 0.05 - i * 0.18) / 0.7));
+    });
+    $(el, '.suelo').style.opacity = tw(ts, 0, 0.5, 0, 1);
+    // La pelota cruza la pista botando
+    const k = clamp((ts - 0.6) / 1.6);
+    const x = 540 + Math.sin(k * 3.2) * 260 - 120 * k, y = 1420 - k * 1000;
+    const bote = Math.abs(Math.sin(k * Math.PI * 3)) * 150;
+    const b = $(el, '.bola'), s = $(el, '.sombra-bola');
+    b.style.left = x + 'px'; b.style.top = (y - bote) + 'px'; s.style.left = x + 'px'; s.style.top = (y + 20) + 'px';
+    b.style.opacity = s.style.opacity = ts > 0.6 ? 1 : 0;
+    b.style.transform = `scale(${1 + bote / 300})`;
   },
-  anota: (el, p, ts, esc) => movil(el, ts, esc, ['a']),
-  golpes: (el, p, ts, esc) => movil(el, ts, esc, ['b']),
-  probabilidad: (el, p, ts, esc) => movil(el, ts, esc, ['c']),
-  analisis: (el, p, ts, esc) => movil(el, ts, esc, ['d', 'e'], cuando(esc, 'crónica') - 0.15),
-  ranking: (el, p, ts, esc) => movil(el, ts, esc, ['f', 'g'], cuando(esc, 'americanos') - 0.15),
+  marcador: async (el, p, ts, e) => {
+    ecuacion(el, ts, 'marcador', ['apuntas', 'cada', 'punto'], R('marcador', 'marcador'));
+    await movil(el, ts, e, 'a', { t0: R('marcador', 'marcador') - 0.15, escala: 0.62, top: 640 });
+  },
+  pero(el, p, ts) {
+    $(el, '.movil img').style.transform = `scale(${tw(p, 0, 1, 1, 1.08, ease.lin)})`;
+    aparece($(el, '.titular'), ts, 0.05, { desde: 2.2, dur: 0.45 });
+  },
+  golpes: async (el, p, ts, e) => {
+    await movil(el, ts, e, 'b', { vel: 0.8 });
+    aparece($(el, '.gana'), ts, R('golpes', 'ganador') - 0.1, { y: 260, desde: 0.6 });
+    aparece($(el, '.falla'), ts, R('golpes', 'error') - 0.1, { y: -260, desde: 0.6 });
+  },
+  mapa: async (el, p, ts, e) => {
+    ecuacion(el, ts, 'mapa', ['juntas', 'todos', 'golpes'], R('mapa', 'mapa'));
+    await movil(el, ts, e, 'd', { t0: R('mapa', 'mapa') - 0.15, escala: 0.62, top: 640 });
+  },
+  probabilidad: async (el, p, ts, e) => {
+    await movil(el, ts, e, 'c', { vel: 1 });
+    const t0 = R('probabilidad', 'probabilidad') - 0.1;
+    const c = $(el, '.prob');
+    aparece(c, ts, t0, { desde: 0.3 });
+    $(el, '.num').textContent = Math.round(tw(ts, t0, t0 + 1.4, 50, 77, ease.out));
+  },
+  ranking: async (el, p, ts, e) => {
+    ecuacion(el, ts, 'ranking', ['partidos', 'amigos'], R('ranking', 'ranking'));
+    await movil(el, ts, e, 'f', { t0: R('ranking', 'ranking') - 0.15, escala: 0.62, top: 640 });
+  },
+  nombre(el, p, ts) {
+    const ti = R('nombre', 'padel');
+    const l = $(el, '.logo-grande'), tt = $(el, '.titular'), h = $(el, '.halo');
+    if (ts < ti) { l.style.opacity = tt.style.opacity = h.style.opacity = 0; return; }
+    l.style.opacity = 1;
+    l.style.transform = `scale(${(3 - 2 * ease.muelle((ts - ti) / 0.7)).toFixed(3)})`;
+    aparece(tt, ts, ti + 0.15, { desde: 1.4, dur: 0.5 });
+    h.style.opacity = tw(ts, ti, ti + 0.3, 0, 1);
+    h.style.transform = `scale(${(0.9 + 0.1 * Math.sin(ts * 3)).toFixed(3)})`;
+  },
   cierre(el, p, ts) {
-    const l = $(el, '.logo-grande');
-    l.style.opacity = tw(ts, 0, 0.3, 0, 1);
-    l.style.transform = `translateY(${tw(ts, 0, 0.6, -120, 0, ease.back)}px)`;
-    $(el, '.nombre').style.opacity = tw(ts, 0.3, 0.6, 0, 1);
-    $(el, '.lema').style.opacity = tw(ts, 0.6, 0.9, 0, 1);
-    const e = $(el, '.enlace');
-    e.style.opacity = tw(ts, 2.9, 3.2, 0, 1);
-    e.style.transform = `translateX(-50%) scale(${tw(ts, 2.9, 3.3, 0.8, 1, ease.back)})`;
-    $(el, '.extras').style.opacity = tw(ts, 1.3, 1.6, 0, 1);
+    aparece($(el, '.logo-grande'), ts, 0.05, { desde: 0.6 });
+    aparece($(el, '.titular'), ts, 0.15, { desde: 0.8 });
+    aparece($(el, '.p1'), ts, R('cierre', 'gratis') - 0.1, { y: 60 });
+    aparece($(el, '.p2'), ts, R('cierre', 'sin') - 0.1, { y: 60 });
+    const e = $(el, '.enlace'), te = R('cierre', 'enlace') - 0.1;
+    aparece(e, ts, te, { desde: 0.5 });
+    if (ts >= te) e.style.transform = 'translateX(-50%) ' + e.style.transform;
+    else e.style.transform = 'translateX(-50%)';
+    const f = $(el, '.flecha');
+    f.style.opacity = tw(ts, te + 0.4, te + 0.6, 0, 1);
+    f.style.transform = `translateY(${(Math.abs(Math.sin(ts * 5)) * 26).toFixed(1)}px)`;
   },
 };
 
-// La marca de arriba se oculta en el cierre (ya está en grande)
+// La marca de arriba se oculta en la pista, en la revelación y en el cierre
 window.extra = (t) => {
-  const c = Motor.escenas.find((e) => e.id === 'cierre');
-  document.getElementById('marca').style.opacity = t < c.inicio ? 1 : Math.max(0, 1 - (t - c.inicio) / 0.3);
+  const fuera = ['partido', 'nombre', 'cierre'].some((id) => { const e = Motor.esc(id); return t >= e.inicio && t < e.fin + 0.3; });
+  document.getElementById('marca').style.opacity = fuera ? 0 : 1;
 };
 
-Motor.iniciar({ escenas: ESCENAS, subtitulos: { max: 3 } });
+function momentos() {
+  const M = Motor, l = [];
+  M.escenas.forEach((e, i) => { if (i) l.push({ t: e.inicio - 0.12, sonido: 'whoosh', vol: 0.3 }); });
+  const s = (id) => M.esc(id).inicio;
+  // Botes de la pelota en la pista
+  for (const k of [1 / 3, 2 / 3, 1]) l.push({ t: s('partido') + 0.6 + 1.6 * k, sonido: 'click', vol: 0.5 });
+  for (const w of ['apuntas', 'cada', 'punto']) l.push({ t: A('marcador', w) - 0.08, sonido: 'pop', vol: 0.45 });
+  l.push({ t: A('marcador', 'marcador') - 0.15, sonido: 'swoosh', vol: 0.45 });
+  l.push({ t: s('pero') + 0.05, sonido: 'error', vol: 0.55, sacudida: 0.8 });
+  l.push({ t: A('golpes', 'ganador') - 0.1, sonido: 'campana', vol: 0.3 });
+  l.push({ t: A('golpes', 'ganador') - 0.1, sonido: 'swoosh', vol: 0.45 });
+  l.push({ t: A('golpes', 'error') - 0.1, sonido: 'sello', vol: 0.45, sacudida: 0.3 });
+  for (const w of ['juntas', 'todos', 'golpes']) l.push({ t: A('mapa', w) - 0.08, sonido: 'pop', vol: 0.45 });
+  l.push({ t: A('mapa', 'mapa') - 0.15, sonido: 'swoosh', vol: 0.45 });
+  const tp = A('probabilidad', 'probabilidad') - 0.1;
+  for (let i = 0; i < 9; i++) l.push({ t: tp + i * 0.14, sonido: 'click', vol: 0.3 });
+  l.push({ t: tp + 1.3, sonido: 'caja', vol: 0.35 });
+  for (const w of ['partidos', 'amigos']) l.push({ t: A('ranking', w) - 0.08, sonido: 'pop', vol: 0.45 });
+  l.push({ t: A('ranking', 'ranking') - 0.15, sonido: 'swoosh', vol: 0.45 });
+  l.push({ t: s('nombre') + 0.05, sonido: 'subida', vol: 0.4 });
+  l.push({ t: A('nombre', 'padel') - 0.02, sonido: 'impacto', vol: 0.75, sacudida: 1, destello: 0.8 });
+  l.push({ t: A('nombre', 'padel') + 0.25, sonido: 'campana', vol: 0.35 });
+  for (const w of ['gratis', 'sin', 'enlace']) l.push({ t: A('cierre', w) - 0.1, sonido: 'pop', vol: 0.4 });
+  return l;
+}
+function cortes() {
+  const M = Motor;
+  return [
+    { t: M.esc('pero').inicio, dur: 0.9 },
+    { t: M.esc('nombre').inicio + 0.1, dur: A('nombre', 'padel') - M.esc('nombre').inicio - 0.1 },
+  ];
+}
+
+Motor.iniciar({ escenas: ESCENAS, subtitulos: { max: 2 }, momentos, cortes, estilo: 'deporte',
+  entrada: { pero: 'zoom', nombre: 'zoom', golpes: 'subir', probabilidad: 'subir' } });
 </script>
 </body>
 </html>

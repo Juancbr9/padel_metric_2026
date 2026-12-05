@@ -1,7 +1,8 @@
 // Renderiza un reel: node render.mjs pagina.html tiempos.json voz.wav salida.mp4 [desde hasta]
+// Antes de pintar, mezcla voz, música y efectos (mezclar.py) con los momentos que define la página.
 // Abre la página en Chromium sin ventana, pinta cada fotograma (30 fps, 1080x1920) y lo une con la voz.
 import { createRequire } from 'module';
-import { spawn } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
@@ -33,9 +34,21 @@ if (muestra) {
   process.exit(0);
 }
 
+// Audio: voz + música + efectos (los momentos los define la página)
+const efectos = await page.evaluate(() => (window.efectosLista ? window.efectosLista() : null));
+let audio = voz;
+if (efectos) {
+  const ef = salida.replace(/\.mp4$/, '.efectos.json');
+  audio = salida.replace(/\.mp4$/, '.mezcla.wav');
+  fs.writeFileSync(ef, JSON.stringify(efectos, null, 1));
+  const kit = path.dirname(new URL(import.meta.url).pathname);
+  const r = spawnSync('python3', [path.join(kit, 'mezclar.py'), voz, ef, efectos.estilo, audio], { stdio: 'inherit' });
+  if (r.status !== 0) throw new Error('Falló la mezcla de audio');
+}
+
 const total = Math.round((hasta - desde) * FPS);
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-  '-ss', String(desde), '-t', String(hasta - desde), '-i', voz,
+  '-ss', String(desde), '-t', String(hasta - desde), '-i', audio,
   '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
   '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS),
   '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', salida],

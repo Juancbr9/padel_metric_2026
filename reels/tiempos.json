@@ -1,523 +1,537 @@
 {
- "duracion": 32.985,
+ "duracion": 32.351,
  "escenas": [
   {
-   "id": "gancho",
-   "dice": "¿Sabes de verdad por qué pierdes cuando juegas al pádel?",
-   "min": 3.6,
+   "id": "partido",
+   "dice": "Esto es un partido de pádel.",
+   "min": 2.4,
    "inicio": 0.0,
-   "fin": 3.6,
-   "voz": 2.798,
+   "fin": 2.4,
+   "voz": 1.148,
    "palabras": [
     [
-     "¿Sabes",
+     "Esto",
      0.0,
-     0.52
+     0.22
+    ],
+    [
+     "es",
+     0.22,
+     0.36
+    ],
+    [
+     "un",
+     0.36,
+     0.48
+    ],
+    [
+     "partido",
+     0.48,
+     0.74
     ],
     [
      "de",
-     0.52,
-     0.64
+     0.74,
+     0.94
     ],
     [
-     "verdad",
-     0.64,
-     0.86
-    ],
-    [
-     "por",
-     0.86,
-     1.08
-    ],
-    [
-     "qué",
-     1.08,
-     1.2
-    ],
-    [
-     "pierdes",
-     1.2,
-     1.52
-    ],
-    [
-     "cuando",
-     1.52,
-     1.8
-    ],
-    [
-     "juegas",
-     1.8,
-     2.12
-    ],
-    [
-     "al",
-     2.12,
-     2.3
-    ],
-    [
-     "pádel?",
-     2.3,
-     2.46
+     "pádel.",
+     0.94,
+     1.12
     ]
    ]
   },
   {
-   "id": "anota",
-   "dice": "Esto es Pádel Métric: apuntas cada punto desde el móvil, mientras juegas.",
-   "inicio": 3.6,
-   "fin": 8.358,
-   "voz": 4.458,
+   "id": "marcador",
+   "dice": "Si apuntas cada punto, tienes un marcador.",
+   "min": 3.2,
+   "inicio": 2.4,
+   "fin": 5.6,
+   "voz": 2.174,
    "palabras": [
     [
-     "Esto",
-     3.6,
-     4.1
-    ],
-    [
-     "es",
-     4.1,
-     4.3
-    ],
-    [
-     "Padel Metric:",
-     4.3,
-     5.14
+     "Si",
+     2.4,
+     2.68
     ],
     [
      "apuntas",
-     5.14,
-     5.644
+     2.68,
+     3.16
     ],
     [
      "cada",
-     5.644,
-     5.98
+     3.16,
+     3.4
     ],
     [
-     "punto",
-     5.98,
-     6.18
+     "punto,",
+     3.4,
+     3.74
     ],
     [
-     "desde",
-     6.18,
-     6.4
+     "tienes",
+     4.0,
+     4.04
+    ],
+    [
+     "un",
+     4.04,
+     4.26
+    ],
+    [
+     "marcador.",
+     4.26,
+     4.54
+    ]
+   ]
+  },
+  {
+   "id": "pero",
+   "dice": "Pero el marcador no te dice por qué pierdes.",
+   "inicio": 5.6,
+   "fin": 8.151,
+   "voz": 2.301,
+   "palabras": [
+    [
+     "Pero",
+     5.6,
+     5.82
     ],
     [
      "el",
-     6.4,
-     6.54
+     5.82,
+     6.04
     ],
     [
-     "móvil,",
-     6.54,
-     6.94
+     "marcador",
+     6.04,
+     6.44
     ],
     [
-     "mientras",
-     6.94,
-     7.36
+     "no",
+     6.44,
+     6.62
     ],
     [
-     "juegas.",
-     7.36,
-     7.72
+     "te",
+     6.62,
+     6.8
+    ],
+    [
+     "dice",
+     6.8,
+     7.12
+    ],
+    [
+     "por",
+     7.12,
+     7.54
+    ],
+    [
+     "qué",
+     7.54,
+     7.68
+    ],
+    [
+     "pierdes.",
+     7.68,
+     7.88
     ]
    ]
   },
   {
    "id": "golpes",
-   "dice": "Un gesto hacia arriba es un golpe ganador, y hacia abajo, un error.",
-   "inicio": 8.358,
-   "fin": 12.42,
-   "voz": 3.762,
+   "dice": "Entonces le añades cada golpe: ganador o error, con un solo gesto.",
+   "min": 4.2,
+   "inicio": 8.151,
+   "fin": 12.351,
+   "voz": 3.358,
    "palabras": [
     [
-     "Un",
-     8.358,
-     8.758
+     "Entonces",
+     8.151,
+     8.651
     ],
     [
-     "gesto",
-     8.758,
-     9.098
+     "le",
+     8.651,
+     8.851
     ],
     [
-     "hacia",
-     9.098,
-     9.278
+     "añades",
+     8.851,
+     9.171
     ],
     [
-     "arriba",
-     9.278,
-     9.518
+     "cada",
+     9.171,
+     9.411
     ],
     [
-     "es",
-     9.518,
-     9.698
+     "golpe:",
+     9.411,
+     9.671
     ],
     [
-     "un",
-     9.698,
-     9.838
+     "ganador",
+     9.871,
+     10.211
     ],
     [
-     "golpe",
-     9.838,
-     10.018
+     "o",
+     10.211,
+     10.431
     ],
     [
-     "ganador,",
-     10.018,
-     10.458
+     "error,",
+     10.431,
+     10.711
     ],
     [
-     "y",
-     10.778,
-     10.898
-    ],
-    [
-     "hacia",
-     10.898,
-     11.038
-    ],
-    [
-     "abajo,",
-     11.038,
-     11.318
+     "con",
+     10.711,
+     11.111
     ],
     [
      "un",
-     11.318,
-     11.658
+     11.111,
+     11.251
     ],
     [
-     "error.",
-     11.658,
-     11.838
+     "solo",
+     11.251,
+     11.371
+    ],
+    [
+     "gesto.",
+     11.371,
+     11.471
+    ]
+   ]
+  },
+  {
+   "id": "mapa",
+   "dice": "Si juntas todos tus golpes, tienes un mapa de calor.",
+   "min": 3.6,
+   "inicio": 12.351,
+   "fin": 15.951,
+   "voz": 2.63,
+   "palabras": [
+    [
+     "Si",
+     12.351,
+     12.611
+    ],
+    [
+     "juntas",
+     12.611,
+     13.051
+    ],
+    [
+     "todos",
+     13.051,
+     13.191
+    ],
+    [
+     "tus",
+     13.191,
+     13.431
+    ],
+    [
+     "golpes,",
+     13.431,
+     13.911
+    ],
+    [
+     "tienes",
+     14.151,
+     14.231
+    ],
+    [
+     "un",
+     14.231,
+     14.471
+    ],
+    [
+     "mapa",
+     14.471,
+     14.631
+    ],
+    [
+     "de",
+     14.631,
+     14.811
+    ],
+    [
+     "calor.",
+     14.811,
+     14.951
     ]
    ]
   },
   {
    "id": "probabilidad",
-   "dice": "Y en directo ves quién tiene más opciones de ganar.",
-   "inicio": 12.42,
-   "fin": 15.262,
-   "voz": 2.543,
+   "dice": "Y si lo calculas punto a punto, tienes tu probabilidad de ganar, en directo.",
+   "min": 4.4,
+   "inicio": 15.951,
+   "fin": 20.351,
+   "voz": 3.535,
    "palabras": [
     [
      "Y",
-     12.42,
-     12.78
+     15.951,
+     16.071
     ],
     [
-     "en",
-     12.78,
-     12.92
+     "si",
+     16.071,
+     16.211
     ],
     [
-     "directo",
-     12.92,
-     13.26
+     "lo",
+     16.211,
+     16.431
     ],
     [
-     "ves",
-     13.26,
-     13.4
+     "calculas",
+     16.431,
+     16.871
     ],
     [
-     "quién",
-     13.4,
-     13.54
+     "punto",
+     16.871,
+     17.091
     ],
     [
-     "tiene",
-     13.54,
-     13.76
+     "a",
+     17.091,
+     17.291
     ],
     [
-     "más",
-     13.76,
-     13.94
-    ],
-    [
-     "opciones",
-     13.94,
-     14.34
-    ],
-    [
-     "de",
-     14.34,
-     14.54
-    ],
-    [
-     "ganar.",
-     14.54,
-     14.8
-    ]
-   ]
-  },
-  {
-   "id": "analisis",
-   "dice": "Al acabar, tienes el mapa de calor de tus golpes y una crónica del partido escrita con inteligencia artificial.",
-   "inicio": 15.262,
-   "fin": 21.53,
-   "voz": 5.968,
-   "palabras": [
-    [
-     "Al",
-     15.262,
-     15.662
-    ],
-    [
-     "acabar,",
-     15.662,
-     16.002
+     "punto,",
+     17.291,
+     17.511
     ],
     [
      "tienes",
-     16.502,
-     16.562
+     17.731,
+     17.751
     ],
     [
-     "el",
-     16.562,
-     16.722
+     "tu",
+     17.751,
+     17.991
     ],
     [
-     "mapa",
-     16.722,
-     16.922
-    ],
-    [
-     "de",
-     16.922,
-     17.022
-    ],
-    [
-     "calor",
-     17.022,
-     17.202
+     "probabilidad",
+     17.991,
+     18.431
     ],
     [
      "de",
-     17.202,
-     17.382
+     18.431,
+     18.571
     ],
     [
-     "tus",
-     17.382,
-     17.562
+     "ganar,",
+     18.571,
+     18.931
     ],
     [
-     "golpes",
-     17.562,
-     17.942
+     "en",
+     18.931,
+     19.231
     ],
     [
-     "y",
-     17.942,
-     18.162
-    ],
-    [
-     "una",
-     18.162,
-     18.342
-    ],
-    [
-     "crónica",
-     18.342,
-     18.702
-    ],
-    [
-     "del",
-     18.702,
-     18.842
-    ],
-    [
-     "partido",
-     18.842,
-     19.202
-    ],
-    [
-     "escrita",
-     19.202,
-     19.662
-    ],
-    [
-     "con",
-     19.662,
-     19.902
-    ],
-    [
-     "inteligencia",
-     19.902,
-     20.422
-    ],
-    [
-     "artificial.",
-     20.422,
-     20.882
+     "directo.",
+     19.231,
+     19.451
     ]
    ]
   },
   {
    "id": "ranking",
-   "dice": "Ranking con tus amigos, tu carta de jugador, y americanos y torneos con la clasificación en directo.",
-   "inicio": 21.53,
-   "fin": 26.985,
-   "voz": 5.155,
+   "dice": "Le sumas los partidos con tus amigos, y tienes un ranking.",
+   "min": 3.6,
+   "inicio": 20.351,
+   "fin": 23.951,
+   "voz": 2.863,
    "palabras": [
     [
-     "Ranking",
-     21.53,
-     22.11
+     "Le",
+     20.351,
+     20.551
+    ],
+    [
+     "sumas",
+     20.551,
+     20.831
+    ],
+    [
+     "los",
+     20.831,
+     20.991
+    ],
+    [
+     "partidos",
+     20.991,
+     21.291
     ],
     [
      "con",
-     22.11,
-     22.35
+     21.291,
+     21.471
     ],
     [
      "tus",
-     22.35,
-     22.53
+     21.471,
+     21.651
     ],
     [
      "amigos,",
-     22.53,
-     22.83
-    ],
-    [
-     "tu",
-     23.01,
-     23.05
-    ],
-    [
-     "carta",
-     23.05,
-     23.23
-    ],
-    [
-     "de",
-     23.23,
-     23.43
-    ],
-    [
-     "jugador,",
-     23.43,
-     23.75
+     21.651,
+     21.971
     ],
     [
      "y",
-     23.75,
-     24.09
+     21.971,
+     22.431
     ],
     [
-     "americanos",
-     24.09,
-     24.51
+     "tienes",
+     22.431,
+     22.651
     ],
     [
-     "y",
-     24.51,
-     24.65
+     "un",
+     22.651,
+     22.871
     ],
     [
-     "torneos",
-     24.65,
-     25.01
+     "ranking.",
+     22.871,
+     23.191
+    ]
+   ]
+  },
+  {
+   "id": "nombre",
+   "dice": "Y a todo esto junto se le llama Pádel Métric.",
+   "min": 3.4,
+   "inicio": 23.951,
+   "fin": 27.351,
+   "voz": 2.224,
+   "palabras": [
+    [
+     "Y",
+     23.951,
+     24.151
     ],
     [
-     "con",
-     25.01,
-     25.19
+     "a",
+     24.151,
+     24.271
     ],
     [
-     "la",
-     25.19,
-     25.33
+     "todo",
+     24.271,
+     24.431
     ],
     [
-     "clasificación",
-     25.33,
-     25.93
+     "esto",
+     24.431,
+     24.711
     ],
     [
-     "en",
-     25.93,
-     26.15
+     "junto",
+     24.791,
+     25.051
     ],
     [
-     "directo.",
-     26.15,
-     26.47
+     "se",
+     25.051,
+     25.251
+    ],
+    [
+     "le",
+     25.251,
+     25.351
+    ],
+    [
+     "llama",
+     25.351,
+     25.511
+    ],
+    [
+     "Padel Metric.",
+     25.511,
+     26.151
     ]
    ]
   },
   {
    "id": "cierre",
-   "dice": "Pádel Métric. Gratis, sin crear cuenta. Tienes el enlace en la descripción.",
-   "min": 6.0,
-   "inicio": 26.985,
-   "fin": 32.985,
-   "voz": 4.551,
+   "dice": "Gratis y sin crear cuenta. Tienes el enlace en la descripción.",
+   "min": 5.0,
+   "inicio": 27.351,
+   "fin": 32.351,
+   "voz": 2.946,
    "palabras": [
     [
-     "Padel Metric.",
-     27.545,
-     28.405
+     "Gratis",
+     27.351,
+     27.931
     ],
     [
-     "Gratis,",
-     28.405,
-     28.685
+     "y",
+     27.931,
+     28.031
     ],
     [
      "sin",
-     28.685,
-     28.885
+     28.031,
+     28.191
     ],
     [
      "crear",
-     28.885,
-     29.125
+     28.191,
+     28.451
     ],
     [
      "cuenta.",
-     29.125,
-     29.485
+     28.451,
+     28.831
     ],
     [
      "Tienes",
-     29.865,
-     30.185
+     28.991,
+     29.251
     ],
     [
      "el",
-     30.185,
-     30.325
+     29.251,
+     29.371
     ],
     [
      "enlace",
-     30.325,
-     30.545
+     29.371,
+     29.611
     ],
     [
      "en",
-     30.545,
-     30.685
+     29.611,
+     29.731
     ],
     [
      "la",
-     30.685,
-     30.865
+     29.731,
+     29.951
     ],
     [
      "descripción.",
-     30.865,
-     31.285
+     29.951,
+     30.271
     ]
    ]
   }
